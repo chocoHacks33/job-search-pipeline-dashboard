@@ -1,5 +1,6 @@
 import { applications } from "./data.js";
 import {
+  scheduleOverlap,
   formatShortDate,
   groupApplicationsByStage,
   stageLabels,
@@ -13,6 +14,7 @@ const cardTemplate = document.querySelector("#application-card-template");
 
 function renderSummary() {
   const summary = summarizeApplications(applications);
+  document.querySelector("#schedule-overlap").textContent = scheduleOverlap(applications);
   const metrics = [
     ["Active applications", summary.active],
     ["Interviews", summary.interviews],
