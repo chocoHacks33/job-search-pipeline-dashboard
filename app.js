@@ -1,5 +1,6 @@
 import { applications } from "./data.js";
 import {
+  lastUpdate,
   formatShortDate,
   groupApplicationsByStage,
   stageLabels,
@@ -13,6 +14,7 @@ const cardTemplate = document.querySelector("#application-card-template");
 
 function renderSummary() {
   const summary = summarizeApplications(applications);
+  document.querySelector("#data-freshness").textContent = lastUpdate(applications);
   const metrics = [
     ["Active applications", summary.active],
     ["Interviews", summary.interviews],
@@ -59,9 +61,6 @@ function renderPipeline() {
   );
 }
 
-document.querySelector("#as-of").textContent = `Updated ${new Intl.DateTimeFormat("en-SG", {
-  dateStyle: "medium"
-}).format(new Date())}`;
 
 renderSummary();
 renderPipeline();
